@@ -4,7 +4,6 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.example.loginapp.databinding.ActivityHomepageBinding
-import com.example.loginapp.MainActivity
 
 class HomepageActivity : AppCompatActivity() {
 
@@ -25,15 +24,15 @@ class HomepageActivity : AppCompatActivity() {
 
         // Set status messages based on available data
         if (email != null) {
-            binding.tvEmailStatus.text = "Your email has been activated"
+            binding.tvEmailStatus.text = " has been activated"
         } else {
-            binding.tvEmailStatus.text = "Your email has been activated"
+            binding.tvEmailStatus.text = " needs activation"
         }
 
         if (phone != null) {
-            binding.tvPhoneStatus.text = "Your phone has been registered"
+            binding.tvPhoneStatus.text = " has been registered"
         } else {
-            binding.tvPhoneStatus.text = "Your phone has been registered"
+            binding.tvPhoneStatus.text = " needs registration"
         }
 
         // Logout button
@@ -42,6 +41,11 @@ class HomepageActivity : AppCompatActivity() {
             intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
             startActivity(intent)
             finish()
+        }
+        
+        // Exit button - close app
+        binding.btnExit.setOnClickListener {
+            finishAffinity() // Close all activities and exit app
         }
     }
 }

@@ -1,57 +1,46 @@
 package com.example.loginapp
 
-import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
-import android.widget.EditText
-import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.loginapp.auth.AuthPagerAdapter
+import com.example.loginapp.auth.LoginFragment
+import com.example.loginapp.auth.RegisterFragment
+import com.example.loginapp.databinding.ActivityMainBinding
+import com.google.android.material.tabs.TabLayoutMediator
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var Username: EditText
-    private lateinit var Password: EditText
-    private lateinit var btnLogin: Button
-    private lateinit var ForgotPassword: TextView
-    private lateinit var Register: TextView
+    private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        // Initialize views
-        Username = findViewById(R.id.etUsername)
-        Password = findViewById(R.id.etPassword)
-        btnLogin = findViewById(R.id.btnLogin)
-        ForgotPassword = findViewById(R.id.tvForgotPassword)
-        Register = findViewById(R.id.tvRegister)
+        // Set up the ViewPager with the auth adapter
+        val pagerAdapter = AuthPagerAdapter(this)
+        binding.viewPager.adapter = pagerAdapter
 
-        // Login button click
-        btnLogin.setOnClickListener {
-            val username = Username.text.toString()
-            val password = Password.text.toString()
-
-            if (username.isNotEmpty() && password.isNotEmpty()) {
-                // Navigate to Homepage
-                val intent = Intent(this, HomepageActivity::class.java)
-                intent.putExtra("username", username)
-                startActivity(intent)
-                finish()
-            } else {
-                Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show()
+        // Connect the tabs to the ViewPager
+        TabLayoutMediator(binding.tabs, binding.viewPager) { tab, position ->
+            tab.text = when (position) {
+                AuthPagerAdapter.REGISTER_PAGE -> getString(R.string.register)
+                AuthPagerAdapter.LOGIN_PAGE -> getString(R.string.login)
+                else -> ""
             }
-        }
-
-        // Forgot password click (dummy)
-        ForgotPassword.setOnClickListener {
-            Toast.makeText(this, "Forgot Password clicked", Toast.LENGTH_SHORT).show()
-        }
-
-        // Register click
-        Register.setOnClickListener {
-            val intent = Intent(this, RegisterActivity::class.java)
-            startActivity(intent)
-        }
+        }.attach()
+        
+        // Set default tab to Register page
+        binding.viewPager.currentItem = AuthPagerAdapter.REGISTER_PAGE
+    }
+    
+    // Function to switch to Register tab
+    fun switchToRegisterTab() {
+        binding.viewPager.currentItem = AuthPagerAdapter.REGISTER_PAGE
+    }
+    
+    // Function to switch to Login tab
+    fun switchToLoginTab() {
+        binding.viewPager.currentItem = AuthPagerAdapter.LOGIN_PAGE
     }
 }
